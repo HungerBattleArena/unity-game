@@ -22,7 +22,7 @@ public class PlayerShoot : MonoBehaviour
         }
 
         // Check if player wants to shoot and cooldown is ready
-        if (Mouse.current != null && Mouse.current.leftButton.isPressed)
+        if (Mouse.current != null)
         {
             if (shootCooldown <= 0f)
             {
