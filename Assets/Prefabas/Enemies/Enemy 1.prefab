@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 7595137470731036608}
   - component: {fileID: 2005761441909118554}
   - component: {fileID: 6509314616315807498}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: HealthBar
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -102,7 +102,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 575e2d8d3435aa140b9065d96bfe3a0d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthBar
-  slider: {fileID: 0}
+  slider: {fileID: 2005761441909118554}
 --- !u!1 &3263997188985786595
 GameObject:
   m_ObjectHideFlags: 0
@@ -112,7 +112,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4992138881072538451}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Fill Area
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -150,7 +150,7 @@ GameObject:
   - component: {fileID: 5420776917756867053}
   - component: {fileID: 467278407702926310}
   - component: {fileID: 8559720742283357188}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Fill
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -226,7 +226,7 @@ GameObject:
   - component: {fileID: 1475130676186731084}
   - component: {fileID: 9020094648137151798}
   - component: {fileID: 8036903996588496917}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -329,9 +329,10 @@ GameObject:
   - component: {fileID: 3337414735988624647}
   - component: {fileID: 1290846436833229324}
   - component: {fileID: 3164122759089841604}
-  m_Layer: 0
+  - component: {fileID: -280472211081825025}
+  m_Layer: 8
   m_Name: Enemy 1
-  m_TagString: Untagged
+  m_TagString: Enemy
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -345,7 +346,7 @@ Transform:
   m_GameObject: {fileID: 5623192490966688597}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -6.03317, y: 4.20374, z: 0}
+  m_LocalPosition: {x: -24.12, y: 2.69, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -482,12 +483,28 @@ CircleCollider2D:
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_IsTrigger: 0
+  m_IsTrigger: 1
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0.004686594, y: 0}
   m_Radius: 0.48437142
+--- !u!114 &-280472211081825025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5623192490966688597}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 572d47427d5569e4e90990eb9b3252a2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Enemy
+  healthBar: {fileID: 6509314616315807498}
+  health: 0
+  maxHealth: 5
+  exp: 50
 --- !u!1 &7532621295901568421
 GameObject:
   m_ObjectHideFlags: 0
@@ -499,7 +516,7 @@ GameObject:
   - component: {fileID: 5672975570624172211}
   - component: {fileID: 3158376511615676974}
   - component: {fileID: 307546128828647392}
-  m_Layer: 5
+  m_Layer: 8
   m_Name: Background
   m_TagString: Untagged
   m_Icon: {fileID: 0}

@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 2499030559965735119}
   - component: {fileID: 1892600959603139497}
   - component: {fileID: 2886677987004455589}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Bullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -47,7 +47,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7868e30059219fa45a00d27e893121dc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Bullet
-  bulletLifeTime: 2
 --- !u!50 &1892600959603139497
 Rigidbody2D:
   serializedVersion: 5
@@ -122,7 +121,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6770254823900216781}
   - component: {fileID: 4678782537159554820}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: Graphics
   m_TagString: Untagged
   m_Icon: {fileID: 0}

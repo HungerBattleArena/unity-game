@@ -30538,7 +30538,7 @@ GameObject:
   - component: {fileID: 1446626749}
   - component: {fileID: 1446626747}
   - component: {fileID: 1446626748}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: LevelUpEff
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30887,7 +30887,7 @@ GameObject:
   - component: {fileID: 2077373600}
   - component: {fileID: 2077373601}
   - component: {fileID: 2077373602}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Player
   m_TagString: Player
   m_Icon: {fileID: 0}

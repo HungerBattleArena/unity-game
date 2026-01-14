@@ -1,4 +1,6 @@
+using System.Diagnostics;
 using UnityEngine;
+
 
 public class Bullet : MonoBehaviour
 {
@@ -8,9 +10,13 @@ public class Bullet : MonoBehaviour
        RemoveWhenOutOfBounds();
     }
 
-    private void OnCollisionEnter2D(Collision2D other)
+    private void OnTriggerEnter2D(Collider2D other)
     {
         Destroy(gameObject);
+        if (other.gameObject.tag == "Enemy")
+        {
+            other.gameObject.GetComponent<Enemy>().TakeDamage(1f);
+        }        
     }
 
     private void RemoveWhenOutOfBounds()
