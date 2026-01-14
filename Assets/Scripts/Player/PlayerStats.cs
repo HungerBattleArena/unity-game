@@ -30,6 +30,7 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private float health;
     [SerializeField] private float maxHealth;
     [SerializeField] private float maxTotalHealth;
+    [SerializeField] private PlayerHealthBar healthBar;
 
     [Header("Combat Stats")]
     [SerializeField] private float speed = 5;
@@ -81,6 +82,8 @@ public class PlayerStats : MonoBehaviour
     public void TakeDamage(float dmg)
     {
         health -= dmg;
+        UnityEngine.Debug.Log("Player took " + dmg + " damage. Current health: " + health);
+        healthBar?.UpdatePlayerHealthBar(health, maxHealth);
         ClampHealth();
 
         if (health <= 0f)
@@ -104,7 +107,7 @@ public class PlayerStats : MonoBehaviour
     void ClampHealth()
     {
         health = Mathf.Clamp(health, 0, maxHealth);
-
+        
         if (onHealthChangedCallback != null)
             onHealthChangedCallback.Invoke();
     }
