@@ -66,10 +66,6 @@ public class PlayerStats : MonoBehaviour
         {
             spriteRendererLevelUp.gameObject.SetActive(false);
         }
-        else
-        {
-            Debug.LogWarning("PlayerStats: Level Up SpriteRenderer not found! Make sure to assign it in the inspector or name the child GameObject '" + levelUpChildName + "'");
-        }
     }
 
 
@@ -82,7 +78,6 @@ public class PlayerStats : MonoBehaviour
     public void TakeDamage(float dmg)
     {
         health -= dmg;
-        UnityEngine.Debug.Log("Player took " + dmg + " damage. Current health: " + health);
         healthBar?.UpdatePlayerHealthBar(health, maxHealth);
         ClampHealth();
 
