@@ -30458,7 +30458,7 @@ GameObject:
   m_Component:
   - component: {fileID: 770144167}
   - component: {fileID: 770144166}
-  m_Layer: 0
+  m_Layer: 1
   m_Name: MapCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -30481,7 +30481,7 @@ BoxCollider2D:
     m_Bits: 0
   m_ExcludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 4294967295
   m_LayerOverridePriority: 0
   m_ForceSendLayers:
     serializedVersion: 2
@@ -30713,7 +30713,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f453f694addf4275988fac205bc91968, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineConfiner2D
-  BoundingShape2D: {fileID: 770144166}
+  BoundingShape2D: {fileID: 0}
   Damping: 0.5
   SlowingDistance: 5
   OversizeWindow:
@@ -30865,7 +30865,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemySpawn
   enemyPrefab: {fileID: 5623192490966688597, guid: 75f1bde035828b54780026c640256f42, type: 3}
-  enemySpawnInterval: 5
+  enemySpawnInterval: 1000
   maxEnemy: 10
 --- !u!4 &1485045677
 Transform:
@@ -30950,12 +30950,12 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 12
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 21300000, guid: 669858744cbe1fa43ab4efa38084c65e, type: 3}
+  m_Sprite: {fileID: 2295059424294225146, guid: 669858744cbe1fa43ab4efa38084c65e, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
-  m_Size: {x: 1.5296367, y: 1.5239006}
+  m_Size: {x: 8, y: 7.97}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
@@ -30977,7 +30977,7 @@ CircleCollider2D:
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  m_LayerOverridePriority: 0
+  m_LayerOverridePriority: 12
   m_ForceSendLayers:
     serializedVersion: 2
     m_Bits: 4294967295
@@ -30986,16 +30986,16 @@ CircleCollider2D:
     m_Bits: 4294967295
   m_ContactCaptureLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 0
   m_CallbackLayers:
     serializedVersion: 2
     m_Bits: 4294967295
   m_IsTrigger: 1
-  m_UsedByEffector: 1
+  m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -0.11412525}
-  m_Radius: 10.143783
+  m_Radius: 9.65
 --- !u!4 &1675460363
 Transform:
   m_ObjectHideFlags: 0
