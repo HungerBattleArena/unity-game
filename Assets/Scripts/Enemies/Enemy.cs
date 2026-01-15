@@ -11,11 +11,14 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float exp = 50f;
 
     private bool isDamagingPlayer = false;
+    AudioManager audioManager;
 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
         healthBar = GetComponentInChildren<HealthBar>();
+        audioManager = GameObject.FindGameObjectWithTag("Audio").GetComponent<AudioManager>();
+
     }
 
     private void Start()
@@ -28,6 +31,7 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(float damageAmount)
     {
         health -= damageAmount;
+        audioManager.PlaySFX(audioManager.bulletHit);
         if (healthBar != null)
             healthBar.UpdateHealthBar(health, maxHealth);
         if (health <= 0)
