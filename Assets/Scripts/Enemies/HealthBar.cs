@@ -9,10 +9,4 @@ public class HealthBar : MonoBehaviour
     {
         slider.value = currentHealth / maxHealth;
     }
-    
-    // Update is called once per frame
-    void Update()
-    {
-        
-    }
 }
