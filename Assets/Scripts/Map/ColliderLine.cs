@@ -1,9 +1,5 @@
 using UnityEngine;
 
-/// <summary>
-/// Scales this GameObject (and its collider) down over a given duration.
-/// Attach this to an object with a Collider/Collider2D and set the target time in seconds.
-/// </summary>
 public class ColliderLine : MonoBehaviour
 {
     public float targetTime = 10f;
@@ -13,11 +9,17 @@ public class ColliderLine : MonoBehaviour
     private Vector3 _startScale;
     private float _elapsed;
     private bool _isShrinking;
+    private bool _isPlayerInTrigger = false;
+    private float _damagePerSecond = 1f;
+    private CircleCollider2D _circleCollider;
+    private GameObject _player;
 
     private void OnEnable()
     {
         _startScale = transform.localScale;
         _elapsed = 0f;
+        _circleCollider = GetComponent<CircleCollider2D>();
+        _player = GameObject.FindGameObjectWithTag("Player");
 
         if (autoStart)
         {
@@ -25,9 +27,6 @@ public class ColliderLine : MonoBehaviour
         }
     }
 
-    /// <summary>
-    /// Call this from other scripts to start the shrinking.
-    /// </summary>
     public void StartShrink()
     {
         _startScale = transform.localScale;
@@ -42,14 +41,38 @@ public class ColliderLine : MonoBehaviour
 
         _elapsed += Time.deltaTime;
         float t = Mathf.Clamp01(_elapsed / targetTime);
-
-        // Lerp from start scale to target scale over time
         transform.localScale = Vector3.Lerp(_startScale, targetScale, t);
 
-        // When finished, stop updating
         if (Mathf.Approximately(t, 1f))
         {
             _isShrinking = false;
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        // Manually check if player is inside the circle collider (works even when scaling)
+        if (_circleCollider != null && _player != null)
+        {
+            Vector2 circleCenter = (Vector2)transform.position + _circleCollider.offset;
+            float circleRadius = _circleCollider.radius * Mathf.Max(transform.localScale.x, transform.localScale.y);
+            Vector2 playerPosition = _player.transform.position;
+            
+            float distanceToPlayer = Vector2.Distance(circleCenter, playerPosition);
+            
+            if (distanceToPlayer <= circleRadius)
+            {
+                _isPlayerInTrigger = true;
+            }
+            else
+            {
+                _isPlayerInTrigger = false;
+            }
+        }
+
+        if (!_isPlayerInTrigger && PlayerStats.Instance != null)
+        {
+            PlayerStats.Instance.TakeDamage(_damagePerSecond * Time.fixedDeltaTime);
         }
     }
 }
