@@ -4,10 +4,11 @@ using UnityEngine.InputSystem;
 public class Player : MonoBehaviour
 {
     public Rigidbody2D rb;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    private PlayerStats _playerStats;
+
     void Start()
     {
-
+        _playerStats = GetComponent<PlayerStats>();
     }
 
     void FixedUpdate()
@@ -29,6 +30,9 @@ public class Player : MonoBehaviour
 
         input = input.normalized;
 
-        rb.linearVelocity = input * PlayerStats.Instance.Speed;
+        if (_playerStats != null)
+        {
+            rb.linearVelocity = input * _playerStats.Speed;
+        }
     }
 }

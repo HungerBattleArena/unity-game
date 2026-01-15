@@ -13,6 +13,7 @@ public class ColliderLine : MonoBehaviour
     private float _damagePerSecond = 1f;
     private CircleCollider2D _circleCollider;
     private GameObject _player;
+    private PlayerStats _playerStats;
 
     private void OnEnable()
     {
@@ -20,6 +21,10 @@ public class ColliderLine : MonoBehaviour
         _elapsed = 0f;
         _circleCollider = GetComponent<CircleCollider2D>();
         _player = GameObject.FindGameObjectWithTag("Player");
+        if (_player != null)
+        {
+            _playerStats = _player.GetComponent<PlayerStats>();
+        }
 
         if (autoStart)
         {
@@ -70,9 +75,9 @@ public class ColliderLine : MonoBehaviour
             }
         }
 
-        if (!_isPlayerInTrigger && PlayerStats.Instance != null)
+        if (!_isPlayerInTrigger && _playerStats != null)
         {
-            PlayerStats.Instance.TakeDamage(_damagePerSecond * Time.fixedDeltaTime);
+            _playerStats.TakeDamage(_damagePerSecond * Time.fixedDeltaTime);
         }
     }
 }

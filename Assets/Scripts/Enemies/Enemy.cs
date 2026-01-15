@@ -8,7 +8,6 @@ public class Enemy : MonoBehaviour
     [SerializeField] private float health;
     [SerializeField] private float maxHealth = 5f;
     [SerializeField] private float damage = 2f;
-    [SerializeField] private float exp = 50f;
 
     private bool isDamagingPlayer = false;
     AudioManager audioManager;

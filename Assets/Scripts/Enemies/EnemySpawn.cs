@@ -5,8 +5,6 @@ public class EnemySpawn : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private float enemySpawnInterval = 5f;
-    [SerializeField] private int maxEnemy = 10;
-    private int currEnemy = 10;
 
     private void Start()
     {
