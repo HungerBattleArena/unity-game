@@ -26,5 +26,6 @@ public class AIChase : MonoBehaviour
         distance = Vector2.Distance(transform.position, player.transform.position);
         Vector2 direction = player.transform.position - transform.position;
         transform.position = Vector2.MoveTowards(transform.position, player.transform.position, speed * Time.deltaTime);
+        transform.localScale = new Vector3(player.transform.position.x < transform.position.x ? 1 : -1, 1, 1);
     }
 }
