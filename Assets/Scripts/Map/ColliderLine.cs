@@ -6,11 +6,12 @@ public class ColliderLine : MonoBehaviour
     public Vector3 targetScale = new Vector3(0.3f, 0.3f, 0.3f);
     public bool autoStart = true;
 
+    [SerializeField]
+    private float _damagePerSecond = 1f;
     private Vector3 _startScale;
     private float _elapsed;
     private bool _isShrinking;
     private bool _isPlayerInTrigger = false;
-    private float _damagePerSecond = 1f;
     private CircleCollider2D _circleCollider;
     private GameObject _player;
     private PlayerStats _playerStats;
