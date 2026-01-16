@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: f9e3e1cb3740f544497142270eeaef36
+guid: 2213677750db621478f6a90ad3b0f1c9
 TextureImporter:
   internalIDToNameTable:
   - first:
@@ -150,9 +150,9 @@ TextureImporter:
       name: Enemy Movement_1
       rect:
         serializedVersion: 2
-        x: 3790
+        x: 3874
         y: 479
-        width: 2819
+        width: 2735
         height: 3354
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -194,9 +194,9 @@ TextureImporter:
       name: Enemy Movement_3
       rect:
         serializedVersion: 2
-        x: 10398
+        x: 10482
         y: 479
-        width: 2819
+        width: 2735
         height: 3354
       alignment: 0
       pivot: {x: 0, y: 0}
