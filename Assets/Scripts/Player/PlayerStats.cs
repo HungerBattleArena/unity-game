@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Runtime.CompilerServices;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class PlayerStats : MonoBehaviour
 {
@@ -32,6 +33,7 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private float shieldPoints;
     [SerializeField] private float maxTotalHealth;
     [SerializeField] private PlayerHealthBar healthBar;
+    [SerializeField] private PlayerShieldBar shieldBar;
 
     [Header("Combat Stats")]
     [SerializeField] private float speed = 5;
@@ -40,12 +42,23 @@ public class PlayerStats : MonoBehaviour
     public float Health { get { return health; } }
     public float MaxHealth { get { return maxHealth; } }
     public float ShieldPoints { get { return shieldPoints; } }
+    public float MaxShieldPoints { get { return maxHealth; } }
     public float MaxTotalHealth { get { return maxTotalHealth; } }
     public float Speed { get { return speed; } }
 
     private void Start()
     {
         GetLevelUpSprite();
+    }
+
+    void FixedUpdate()
+    {
+        // Press S key to add shield for testing
+        if (Keyboard.current.sKey.isPressed)
+        {
+            AddShield();
+            Debug.Log($"Shield Points: {shieldPoints}/{MaxShieldPoints}");
+        }
     }
 
     private void GetLevelUpSprite()
@@ -79,8 +92,26 @@ public class PlayerStats : MonoBehaviour
 
     public void TakeDamage(float dmg)
     {
-        health -= dmg;
+        if (shieldPoints > 0)
+        {
+            if (shieldPoints >= dmg)
+            {
+                shieldPoints -= dmg;
+            }
+            else
+            {
+                float remainingDamage = dmg - shieldPoints;
+                shieldPoints = 0;
+                health -= remainingDamage;
+            }
+        }
+        else
+        {
+            health -= dmg;
+        }
+
         healthBar?.UpdatePlayerHealthBar(health, maxHealth);
+        shieldBar?.UpdatePlayerShieldBar(shieldPoints, MaxShieldPoints);
         ClampHealth();
 
         if (health <= 0f)
@@ -88,6 +119,8 @@ public class PlayerStats : MonoBehaviour
             Die();
         }
     }
+
+
 
     public void AddHealth()
     {
@@ -103,7 +136,8 @@ public class PlayerStats : MonoBehaviour
 
     public void AddShield()
     {
-        
+        shieldPoints += 10;
+        shieldBar?.UpdatePlayerShieldBar(shieldPoints, MaxShieldPoints);
     }
 
     void ClampHealth()
