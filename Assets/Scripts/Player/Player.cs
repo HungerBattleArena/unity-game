@@ -16,11 +16,6 @@ public class Player : MonoBehaviour
         HandleMovement();
     }
 
-    /// <summary>
-    /// Handles player movement for both keyboard (desktop) and touch (mobile).
-    /// - Keyboard: arrow keys
-    /// - Touch: player moves towards the touch position on the screen
-    /// </summary>
     void HandleMovement()
     {
         Vector2 input = Vector2.zero;
