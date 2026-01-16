@@ -50,7 +50,6 @@ public class PlayerStats : MonoBehaviour
         if (Keyboard.current.sKey.isPressed)
         {
             AddShield();
-            Debug.Log($"Shield Points: {shieldPoints}/{MaxShieldPoints}");
         }
 
         if (Keyboard.current.lKey.isPressed)
@@ -112,6 +111,7 @@ public class PlayerStats : MonoBehaviour
     public void AddShield()
     {
         shieldPoints += 10;
+        Debug.Log("Shield added. Current Shield: " + shieldPoints + "/" + MaxShieldPoints);
         shieldBar?.UpdatePlayerShieldBar(shieldPoints, MaxShieldPoints);
     }
 

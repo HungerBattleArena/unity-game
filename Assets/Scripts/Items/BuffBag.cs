@@ -17,7 +17,6 @@ public class BuffBag : MonoBehaviour
         // Return null if no buffs available
         if (availableBuffs.Count == 0)
         {
-            Debug.LogWarning("No buffs available in the buff list!");
             return null;
         }
         
