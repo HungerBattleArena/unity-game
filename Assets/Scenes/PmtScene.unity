@@ -118908,15 +118908,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8a845452ebb7714e900d34fc9b20287, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  spriteRendererLevelUp: {fileID: 1446626747}
-  levelUpChildName: LevelUpEff
-  levelUpDisplayDuration: 0.8
   health: 100
   maxHealth: 100
   shieldPoints: 0
   maxTotalHealth: 5
   healthBar: {fileID: 1857780879}
   shieldBar: {fileID: 1754681002}
+  fogDuration: 10
   speed: 5
 --- !u!50 &2077373600
 Rigidbody2D:
