@@ -29,6 +29,7 @@ public class PlayerStats : MonoBehaviour
     [Header("Health Stats")]
     [SerializeField] private float health;
     [SerializeField] private float maxHealth;
+    [SerializeField] private float shieldPoints;
     [SerializeField] private float maxTotalHealth;
     [SerializeField] private PlayerHealthBar healthBar;
 
@@ -38,6 +39,7 @@ public class PlayerStats : MonoBehaviour
 
     public float Health { get { return health; } }
     public float MaxHealth { get { return maxHealth; } }
+    public float ShieldPoints { get { return shieldPoints; } }
     public float MaxTotalHealth { get { return maxTotalHealth; } }
     public float Speed { get { return speed; } }
 
@@ -97,6 +99,11 @@ public class PlayerStats : MonoBehaviour
             if (onHealthChangedCallback != null)
                 onHealthChangedCallback.Invoke();
         }
+    }
+
+    public void AddShield()
+    {
+        
     }
 
     void ClampHealth()
