@@ -11,9 +11,6 @@ public class PlayerStats : MonoBehaviour
 
     #region Sigleton
     private static PlayerStats instance;
-    [SerializeField] private SpriteRenderer spriteRendererLevelUp;
-    [SerializeField] private string levelUpChildName = "LevelUp"; // Name of the child GameObject with the level up sprite
-    [SerializeField] private float levelUpDisplayDuration = 0.8f; // How long to show the level up sprite (0 = don't auto-hide)
 
     [System.Obsolete]
     public static PlayerStats Instance
@@ -36,6 +33,7 @@ public class PlayerStats : MonoBehaviour
     [SerializeField] private PlayerShieldBar shieldBar;
 
     [Header("Combat Stats")]
+    [SerializeField] private float fogDuration = 10f;
     [SerializeField] private float speed = 5;
 
 
@@ -46,11 +44,6 @@ public class PlayerStats : MonoBehaviour
     public float MaxTotalHealth { get { return maxTotalHealth; } }
     public float Speed { get { return speed; } }
 
-    private void Start()
-    {
-        GetLevelUpSprite();
-    }
-
     void FixedUpdate()
     {
         // Press S key to add shield for testing
@@ -59,30 +52,12 @@ public class PlayerStats : MonoBehaviour
             AddShield();
             Debug.Log($"Shield Points: {shieldPoints}/{MaxShieldPoints}");
         }
-    }
 
-    private void GetLevelUpSprite()
-    {
-        if (spriteRendererLevelUp == null)
+        if (Keyboard.current.lKey.isPressed)
         {
-            Transform levelUpChild = transform.Find(levelUpChildName);
-            if (levelUpChild != null)
-            {
-                spriteRendererLevelUp = levelUpChild.GetComponent<SpriteRenderer>();
-            }
-
-            if (spriteRendererLevelUp == null)
-            {
-                spriteRendererLevelUp = GetComponentInChildren<SpriteRenderer>();
-            }
-        }
-
-        if (spriteRendererLevelUp != null)
-        {
-            spriteRendererLevelUp.gameObject.SetActive(false);
+            ActivateFogForDuration();
         }
     }
-
 
     public void Heal(float health)
     {
@@ -153,35 +128,28 @@ public class PlayerStats : MonoBehaviour
         speed += 0.1f;
     }
 
-    public void LevelUp()
-    {
-        if (spriteRendererLevelUp != null)
-        {
-            spriteRendererLevelUp.gameObject.SetActive(true);
-
-            // Auto-deactivate after duration if specified
-            if (levelUpDisplayDuration > 0f)
-            {
-                StartCoroutine(HideLevelUpSpriteAfterDelay(levelUpDisplayDuration));
-            }
-        }
-        else
-        {
-            Debug.LogWarning("PlayerStats: Cannot activate level up sprite - SpriteRenderer is null!");
-        }
-    }
-
-    private IEnumerator HideLevelUpSpriteAfterDelay(float delay)
-    {
-        yield return new WaitForSeconds(delay);
-        if (spriteRendererLevelUp != null)
-        {
-            spriteRendererLevelUp.gameObject.SetActive(false);
-        }
-    }
-
     void Die()
     {
         gameObject.SetActive(false);
+    }
+
+    public void ActivateFogForDuration()
+    {
+        GameObject fogObject = GameObject.FindGameObjectWithTag("Fog");
+        if (fogObject != null)
+        {
+            SpriteRenderer fogSpriteRenderer = fogObject.GetComponent<SpriteRenderer>();
+            if (fogSpriteRenderer != null)
+            {
+                StartCoroutine(ActivateFogCoroutine(fogSpriteRenderer, fogDuration));
+            }
+        }
+    }
+
+    private IEnumerator ActivateFogCoroutine(SpriteRenderer fogSpriteRenderer, float duration)
+    {
+        fogSpriteRenderer.enabled = true;
+        yield return new WaitForSeconds(duration);
+        fogSpriteRenderer.enabled = false;
     }
 }
