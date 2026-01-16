@@ -9,7 +9,10 @@ public class PlayerShoot : MonoBehaviour
     private float bulletSpeed;
     [SerializeField]
     private float timeBetweenBullets = 0.5f;
-    
+    [SerializeField]
+    private CircleCollider2D attackCollider;
+
+
     private float shootCooldown = 0f;
 
 
@@ -54,23 +57,27 @@ public class PlayerShoot : MonoBehaviour
 
     private void FireBullet()
     {
-        // Find the nearest enemy
-        GameObject[] enemies = GameObject.FindGameObjectsWithTag("Enemy");
-        
-        if (enemies.Length == 0)
+        // Check if attack collider is assigned
+        if (attackCollider == null)
         {
-            // No enemies found, don't shoot
             return;
         }
 
-        // Find the nearest enemy
+        // Find enemies within the attack collider
+        Vector2 center = attackCollider.bounds.center;
+        float radius = attackCollider.radius * Mathf.Max(attackCollider.transform.lossyScale.x, attackCollider.transform.lossyScale.y);
+        
+        Collider2D[] collidersInRange = Physics2D.OverlapCircleAll(center, radius);
+        
+        // Filter for enemies only
         GameObject nearestEnemy = null;
         float nearestDistance = float.MaxValue;
 
-        foreach (GameObject enemy in enemies)
+        foreach (Collider2D col in collidersInRange)
         {
-            if (enemy == null) continue;
-            
+            if (col == null || !col.CompareTag("Enemy")) continue;
+
+            GameObject enemy = col.gameObject;
             float distance = Vector2.Distance(transform.position, enemy.transform.position);
             if (distance < nearestDistance)
             {
