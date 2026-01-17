@@ -111,7 +111,6 @@ public class PlayerStats : MonoBehaviour
     public void AddShield()
     {
         shieldPoints += 10;
-        Debug.Log("Shield added. Current Shield: " + shieldPoints + "/" + MaxShieldPoints);
         shieldBar?.UpdatePlayerShieldBar(shieldPoints, MaxShieldPoints);
     }
 
