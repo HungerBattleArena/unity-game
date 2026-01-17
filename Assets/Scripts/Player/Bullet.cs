@@ -15,7 +15,7 @@ public class Bullet : MonoBehaviour
         Destroy(gameObject);
         if (other.gameObject.tag == "Enemy")
         {
-            other.gameObject.GetComponent<Enemy>().TakeDamage(1f);
+            other.gameObject.GetComponent<Enemy>().TakeDamage(PlayerStats.Instance.Damage);
         }        
     }
 

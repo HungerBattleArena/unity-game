@@ -35,7 +35,11 @@ public class PlayerStats : MonoBehaviour
     [Header("Combat Stats")]
     [SerializeField] private float fogDuration = 10f;
     [SerializeField] private float speed = 5;
-
+    [SerializeField] private float minSpeed = 5f;
+    [SerializeField] private float maxSpeed = 8f;
+    [SerializeField] private float damage = 1f;
+    [SerializeField] private float minDamage = 1f;
+    [SerializeField] private float maxDamage = 10f;
 
     public float Health { get { return health; } }
     public float MaxHealth { get { return maxHealth; } }
@@ -58,9 +62,10 @@ public class PlayerStats : MonoBehaviour
         }
     }
 
-    public void Heal(float health)
+    public void Heal(float percent)
     {
-        this.health += health;
+        float healthAmount = maxHealth * percent;
+        this.health += healthAmount;
         ClampHealth();
     }
 
@@ -123,9 +128,26 @@ public class PlayerStats : MonoBehaviour
             onHealthChangedCallback.Invoke();
     }
 
-    void BoostSpeed(float percent)
+    public void BoostSpeed(float percent)
     {
-        speed += 0.1f;
+        if (speed < maxSpeed)
+        {
+            speed += speed * percent < minSpeed ? minSpeed : speed * percent;
+        } else {
+            speed = maxSpeed;
+        }
+    }
+
+    public void BoostDamage(float percent)
+    {
+        if (damage < maxDamage)
+        {
+            damage += damage * percent < minDamage ? minDamage : damage * percent;
+        }
+        else
+        {
+            damage = maxDamage;
+        }
     }
 
     void Die()
