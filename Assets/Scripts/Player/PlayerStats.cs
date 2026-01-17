@@ -47,6 +47,7 @@ public class PlayerStats : MonoBehaviour
     public float MaxShieldPoints { get { return maxHealth; } }
     public float MaxTotalHealth { get { return maxTotalHealth; } }
     public float Speed { get { return speed; } }
+    public float Damage { get { return damage; } }
 
     void FixedUpdate()
     {

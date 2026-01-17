@@ -10,12 +10,14 @@ public class Bullet : MonoBehaviour
        RemoveWhenOutOfBounds();
     }
 
+    [System.Obsolete]
     private void OnTriggerEnter2D(Collider2D other)
     {
         Destroy(gameObject);
         if (other.gameObject.tag == "Enemy")
         {
-            other.gameObject.GetComponent<Enemy>().TakeDamage(PlayerStats.Instance.Damage);
+            float playerDamage = PlayerStats.Instance.Damage;
+            other.gameObject.GetComponent<Enemy>().TakeDamage(playerDamage);
         }        
     }
 
