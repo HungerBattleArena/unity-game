@@ -10,11 +10,21 @@ public class PeerMessage
     public float? y;
 }
 
+[System.Serializable]
+public class PeerMessageWithRoomId
+{
+    public string message;
+    public string roomId;
+    public string viewerId;
+}
+
 public class PeerManager : MonoBehaviour
 {
     private PlayerStats playerStats;
     private TrapSpawner trapSpawner;
     private BuffBag buffBag;
+    private string currentRoomId = null;
+    private string currentViewerId = null;
 
     private void Start()
     {
@@ -110,19 +120,37 @@ public class PeerManager : MonoBehaviour
     public void OnPeerReady(string peerId)
     {
         Debug.Log($"[PeerJS] Ready with ID: {peerId}");
+        currentViewerId = peerId;
     }
 
     public void OnRoomReady(string roomId)
     {
         Debug.Log($"[Room] Room ready with ID: {roomId}");
-        // You can store room ID here if needed for game logic
+        currentRoomId = roomId;
     }
 
     public string GetRoomId()
     {
-        // This would return the room ID if stored
-        // For now, this is just a placeholder
-        return "unknown";
+        return currentRoomId ?? "unknown";
+    }
+
+    public void SendMessageWithRoomId(string message)
+    {
+        if (string.IsNullOrEmpty(currentRoomId))
+        {
+            Debug.LogWarning("[PeerManager] Cannot send message with room ID: room ID not set yet");
+            return;
+        }
+
+        // Create a message object that includes the room ID and viewer ID
+        PeerMessageWithRoomId msgWithRoom = new PeerMessageWithRoomId
+        {
+            message = message,
+            roomId = currentRoomId,
+        };
+
+        string jsonMessage = JsonUtility.ToJson(msgWithRoom);
+        SendToPeer(jsonMessage);
     }
 
 

@@ -158,18 +158,9 @@ public class PlayerStats : MonoBehaviour
         PeerManager peerManager = FindAnyObjectByType<PeerManager>();
         if (peerManager != null)
         {
-            PeerMessage deathMessage = new PeerMessage
-            {
-                type = "player-died",
-                viewerId = null,
-                x = null,
-                y = null
-            };
-            string jsonMessage = JsonUtility.ToJson(deathMessage);
-            peerManager.SendToPeer(jsonMessage);
+            peerManager.SendMessageWithRoomId("player-died");
         }
 
-        // Pause the game
         Time.timeScale = 0f;
     }
 

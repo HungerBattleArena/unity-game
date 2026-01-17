@@ -61,15 +61,10 @@ public class ColliderLine : MonoBehaviour
             // Send peer message when targetTime ends
             if (!_hasSentCompleteMessage && _peerManager != null)
             {
-                PeerMessage message = new PeerMessage
-                {
-                    type = "game-ended",
-                    viewerId = null,
-                    x = null,
-                    y = null
-                };
-                string jsonMessage = JsonUtility.ToJson(message);
-                _peerManager.SendToPeer(jsonMessage);
+                Time.timeScale = 0f;
+
+                // _peerManager.SendMessageWithRoomId("game-ended");
+                _peerManager.SendToPeer("game-ended");
                 _hasSentCompleteMessage = true;
             }
         }

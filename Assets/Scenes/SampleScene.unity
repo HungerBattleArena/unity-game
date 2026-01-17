@@ -118470,8 +118470,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f47895690dd6d84d8de7c862999ff6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColliderLine
-  targetTime: 120
-  targetScale: {x: 0.3, y: 0.2, z: 0.2}
+  targetTime: 10
+  targetScale: {x: 0.2, y: 0.2, z: 0.2}
   autoStart: 1
   _damagePerSecond: 3
 --- !u!1 &1728202467
