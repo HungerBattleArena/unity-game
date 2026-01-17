@@ -158,9 +158,9 @@ public class PlayerStats : MonoBehaviour
         PeerManager peerManager = FindAnyObjectByType<PeerManager>();
         if (peerManager != null)
         {
-            peerManager.SendMessageWithRoomId("player-died");
+            peerManager.SendToPeer("player-died");
         }
-
+ 
         Time.timeScale = 0f;
     }
 
