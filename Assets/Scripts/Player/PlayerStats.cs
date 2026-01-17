@@ -153,6 +153,24 @@ public class PlayerStats : MonoBehaviour
     void Die()
     {
         gameObject.SetActive(false);
+
+        // Send peer message about player death
+        PeerManager peerManager = FindAnyObjectByType<PeerManager>();
+        if (peerManager != null)
+        {
+            PeerMessage deathMessage = new PeerMessage
+            {
+                type = "player-died",
+                viewerId = null,
+                x = null,
+                y = null
+            };
+            string jsonMessage = JsonUtility.ToJson(deathMessage);
+            peerManager.SendToPeer(jsonMessage);
+        }
+
+        // Pause the game
+        Time.timeScale = 0f;
     }
 
     public void ActivateFogForDuration()

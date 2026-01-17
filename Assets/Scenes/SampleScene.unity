@@ -118369,7 +118369,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColliderLine
   targetTime: 120
-  targetScale: {x: 0.3, y: 0.3, z: 0.3}
+  targetScale: {x: 0.3, y: 0.2, z: 0.2}
   autoStart: 1
   _damagePerSecond: 3
 --- !u!1 &1728202467

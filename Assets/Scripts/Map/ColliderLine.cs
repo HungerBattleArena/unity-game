@@ -15,6 +15,8 @@ public class ColliderLine : MonoBehaviour
     private CircleCollider2D _circleCollider;
     private GameObject _player;
     private PlayerStats _playerStats;
+    private PeerManager _peerManager;
+    private bool _hasSentCompleteMessage = false;
 
     private void OnEnable()
     {
@@ -26,6 +28,8 @@ public class ColliderLine : MonoBehaviour
         {
             _playerStats = _player.GetComponent<PlayerStats>();
         }
+        _peerManager = FindAnyObjectByType<PeerManager>();
+        _hasSentCompleteMessage = false;
 
         if (autoStart)
         {
@@ -38,6 +42,7 @@ public class ColliderLine : MonoBehaviour
         _startScale = transform.localScale;
         _elapsed = 0f;
         _isShrinking = true;
+        _hasSentCompleteMessage = false;
     }
 
     private void Update()
@@ -52,6 +57,21 @@ public class ColliderLine : MonoBehaviour
         if (Mathf.Approximately(t, 1f))
         {
             _isShrinking = false;
+            
+            // Send peer message when targetTime ends
+            if (!_hasSentCompleteMessage && _peerManager != null)
+            {
+                PeerMessage message = new PeerMessage
+                {
+                    type = "game-ended",
+                    viewerId = null,
+                    x = null,
+                    y = null
+                };
+                string jsonMessage = JsonUtility.ToJson(message);
+                _peerManager.SendToPeer(jsonMessage);
+                _hasSentCompleteMessage = true;
+            }
         }
     }
 
