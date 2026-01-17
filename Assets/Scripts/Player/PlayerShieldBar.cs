@@ -13,8 +13,6 @@ public class PlayerShieldBar : MonoBehaviour
         }
 
         float normalizedShield = maxShield > 0 ? currentShield / maxShield : 0;
-        Debug.Log("Normalized Shield: " + normalizedShield);
         slider.value = normalizedShield;
-        Debug.Log("Slider Value: " + slider.value);
     }
 }

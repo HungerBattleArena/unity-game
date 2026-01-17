@@ -26,17 +26,10 @@ public class EnemySpawn : MonoBehaviour
     /// <param name="y">Y position (if null, random between -5 and 5)</param>
     public void SpawnEnemyManually(float? x = null, float? y = null)
     {
-        if (enemyPrefab == null)
-        {
-            Debug.LogWarning("[EnemySpawn] Cannot spawn: enemyPrefab is null");
-            return;
-        }
-
         float spawnX = x ?? Random.Range(-10f, 10f);
         float spawnY = y ?? Random.Range(-5f, 5f);
         Vector3 spawnPos = new Vector3(spawnX, spawnY, 0);
 
         Instantiate(enemyPrefab, spawnPos, Quaternion.identity);
-        Debug.Log($"[EnemySpawn] Manually spawned enemy at ({spawnX:F2}, {spawnY:F2})");
     }
 }

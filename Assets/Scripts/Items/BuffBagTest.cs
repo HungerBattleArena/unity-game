@@ -62,7 +62,6 @@ public class BuffBagTest : MonoBehaviour
                 buffBagUI.RefreshBuffs();
             }
 
-            Debug.Log($"Added {buff.buffName} (Amount: {buff.buffAmount})");
         }
     }
 
@@ -77,7 +76,6 @@ public class BuffBagTest : MonoBehaviour
                 buffBagUI.RefreshBuffs();
             }
 
-            Debug.Log("All buffs removed!");
         }
     }
 }
