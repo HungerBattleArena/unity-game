@@ -12,25 +12,13 @@ public class PeerMessage
 
 public class PeerManager : MonoBehaviour
 {
-    private EnemySpawn enemySpawner;
     private PlayerStats playerStats;
     private TrapSpawner trapSpawner;
 
     private void Start()
     {
-        // Find the EnemySpawn component in the scene
-        enemySpawner = FindObjectOfType<EnemySpawn>();
-        if (enemySpawner == null)
-        {
-            Debug.LogWarning("[PeerManager] EnemySpawn not found in scene. Spawn commands will be ignored.");
-        }
-
-        // Find the PlayerStats component in the scene
+        trapSpawner = FindObjectOfType<TrapSpawner>();
         playerStats = FindObjectOfType<PlayerStats>();
-        if (playerStats == null)
-        {
-            Debug.LogWarning("[PeerManager] PlayerStats not found in scene. Boost speed commands will be ignored.");
-        }
     }
 
     // --- JS → Unity entry point (called from JavaScript with SendMessage) ---
@@ -39,65 +27,43 @@ public class PeerManager : MonoBehaviour
         try
         {
             PeerMessage msg = JsonUtility.FromJson<PeerMessage>(json);
+            if (playerStats == null) return;
+
             switch (msg.type)
             {
                 case "boost-speed":
-                    if (playerStats != null)
-                    {
-                        // float percent = msg.x.HasValue ? msg.x.Value : 0f;
-                        playerStats.BoostSpeed(0.1f);
-                    }
+                    // float percent = msg.x.HasValue ? msg.x.Value : 0f;
+                    playerStats.BoostSpeed(0.1f);
                     break;
 
                 case "slow-speed":
-                    if (playerStats != null)
-                    {
-                        // float percent = msg.x.HasValue ? msg.x.Value : 0f;
-                        playerStats.BoostSpeed(-0.1f);
-                    }
+                    // float percent = msg.x.HasValue ? msg.x.Value : 0f;
+                    playerStats.BoostSpeed(-0.1f);
                     break;
 
                 case "heal":
-                    if (playerStats != null)
-                    {
-                        //Fixed 10% health
-                        playerStats.Heal(0.1f);
-                    }
+                    //Fixed 10% health
+                    playerStats.Heal(0.1f);
                     break;
 
                 case "add-shield":
-                    if (playerStats != null)
-                    {
-                        playerStats.AddShield();
-                    }
+                    playerStats.AddShield();
                     break;
 
                 case "trap":
-                    if (trapSpawner != null)
-                    {
-                        trapSpawner.SpawnAroundPlayer();
-                    }
+                    trapSpawner.SpawnAroundPlayer();
                     break;
 
                 case "fog":
-                    if (playerStats != null)
-                    {
-                        playerStats.ActivateFogForDuration();
-                    }
+                    playerStats.ActivateFogForDuration();
                     break;
 
                 case "increase-damage":
-                    if (playerStats != null)
-                    {
-                        playerStats.BoostDamage(0.1f);
-                    }
+                    playerStats.BoostDamage(0.1f);
                     break;
 
                 case "decrease-damage":
-                    if (playerStats != null)
-                    {
-                        playerStats.BoostDamage(-0.1f);
-                    }
+                    playerStats.BoostDamage(-0.1f);
                     break;
             }
         }
