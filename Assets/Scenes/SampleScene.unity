@@ -119185,6 +119185,11 @@ MonoBehaviour:
   shieldBar: {fileID: 2011465904}
   fogDuration: 10
   speed: 5
+  minSpeed: 5
+  maxSpeed: 8
+  damage: 1
+  minDamage: 1
+  maxDamage: 10
 --- !u!50 &2077373600
 Rigidbody2D:
   serializedVersion: 5
