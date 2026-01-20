@@ -173,6 +173,15 @@ public class PeerManager : MonoBehaviour
     {
         SendToPeerFromUnity(message);
     }
+
+    public void SendEvent(string msg)
+{
+    Debug.Log("🚀 Unity sending message: " + msg);
+
+    #if UNITY_WEBGL && !UNITY_EDITOR
+        SendToPeerFromUnity(msg);
+    #endif
+}
 }
 
 
