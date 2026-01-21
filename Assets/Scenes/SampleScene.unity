@@ -118470,7 +118470,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f47895690dd6d84d8de7c862999ff6c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::ColliderLine
-  targetTime: 10
+  targetTime: 60
   targetScale: {x: 0.2, y: 0.2, z: 0.2}
   autoStart: 1
   _damagePerSecond: 3
@@ -119279,10 +119279,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e8a845452ebb7714e900d34fc9b20287, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
-  health: 100
-  maxHealth: 100
+  health: 20
+  maxHealth: 20
   shieldPoints: 0
-  maxTotalHealth: 5
+  maxTotalHealth: 20
   healthBar: {fileID: 1857780879}
   shieldBar: {fileID: 2011465904}
   fogDuration: 10
