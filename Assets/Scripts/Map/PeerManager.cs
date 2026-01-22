@@ -121,6 +121,7 @@ public class PeerManager : MonoBehaviour
     {
         Debug.Log($"[PeerJS] Ready with ID: {peerId}");
         currentViewerId = peerId;
+        SendGameLoaded();
     }
 
     public void OnRoomReady(string roomId)
@@ -172,6 +173,12 @@ public class PeerManager : MonoBehaviour
     public void SendToPeer(string message)
     {
         SendToPeerFromUnity(message);
+    }
+
+    private void SendGameLoaded()
+    {
+        Debug.Log("[PeerManager] Sending game-loaded message to JS: " + json);
+        SendToPeer("game-loaded");
     }
 
     public void SendEvent(string msg)
