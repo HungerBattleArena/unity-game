@@ -177,7 +177,6 @@ public class PeerManager : MonoBehaviour
 
     private void SendGameLoaded()
     {
-        Debug.Log("[PeerManager] Sending game-loaded message to JS: " + json);
         SendToPeer("game-loaded");
     }
 

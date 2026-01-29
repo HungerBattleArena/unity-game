@@ -130,12 +130,14 @@ public class PlayerStats : MonoBehaviour
 
     public void BoostSpeed(float percent)
     {
-        if (speed < maxSpeed)
-        {
-            speed += speed * percent < minSpeed ? minSpeed : speed * percent;
-        } else {
-            speed = maxSpeed;
-        }
+        // if (speed < maxSpeed)
+        // {
+        //     speed += speed * percent < minSpeed ? minSpeed : speed * percent;
+        // } else {
+        //     speed = maxSpeed;
+        // }
+        speed += speed * percent;
+        speed = Mathf.Clamp(speed, minSpeed, maxSpeed);
     }
 
     public void BoostDamage(float percent)
