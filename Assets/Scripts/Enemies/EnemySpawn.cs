@@ -5,6 +5,8 @@ public class EnemySpawn : MonoBehaviour
 {
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private float enemySpawnInterval = 5f;
+    [SerializeField] private float minimumSpawnInterval = 1f;
+    [SerializeField] private float spawnIntervalDecrease = 0.1f;
 
     private void Start()
     {
@@ -15,7 +17,10 @@ public class EnemySpawn : MonoBehaviour
     {
         yield return new WaitForSeconds(interval);
         Instantiate(monster, new Vector3(Random.Range(-10f, 10f), Random.Range(-5f, 5f), 0), Quaternion.identity);
-        StartCoroutine(SpawnEnemy(monster, interval));
+
+        // Make enemies spawn more frequently over time
+        float nextInterval = Mathf.Max(minimumSpawnInterval, interval - spawnIntervalDecrease);
+        StartCoroutine(SpawnEnemy(monster, nextInterval));
     }
 
     /// <summary>
