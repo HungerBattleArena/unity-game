@@ -5,7 +5,7 @@ public class AIChase : MonoBehaviour
     public GameObject player;
     public float speed;
     [Tooltip("Extra speed every 5s (e.g. 0.1 = 10% more per step)")]
-    [SerializeField] private float speedScalePer5Seconds = 0.2f;
+    [SerializeField] private float speedScalePer5Seconds = 0.1f;
 
     private float distance;
 
@@ -19,7 +19,7 @@ public class AIChase : MonoBehaviour
                 Debug.LogWarning("[AIChase] Player not found in scene.");
             }
         }
-        int steps = Mathf.FloorToInt(Time.timeSinceLevelLoad / 5f);
+        int steps = Mathf.FloorToInt(Time.timeSinceLevelLoad / 10f);
         speed *= 1f + speedScalePer5Seconds * steps;
     }
 
