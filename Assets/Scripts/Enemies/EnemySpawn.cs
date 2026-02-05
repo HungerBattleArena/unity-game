@@ -6,7 +6,7 @@ public class EnemySpawn : MonoBehaviour
     [SerializeField] private GameObject enemyPrefab;
     [SerializeField] private float enemySpawnInterval = 5f;
     [SerializeField] private float minimumSpawnInterval = 2f;
-    [SerializeField] private float spawnIntervalDecrease = 0.2f;
+    [SerializeField] private float spawnIntervalDecrease = 0.5f;
 
     private void Start()
     {
@@ -23,12 +23,6 @@ public class EnemySpawn : MonoBehaviour
         StartCoroutine(SpawnEnemy(monster, nextInterval));
     }
 
-    /// <summary>
-    /// Manually spawn a monster at a specific position (or random if position is null).
-    /// Called from PeerManager when viewer sends a spawn command.
-    /// </summary>
-    /// <param name="x">X position (if null, random between -10 and 10)</param>
-    /// <param name="y">Y position (if null, random between -5 and 5)</param>
     public void SpawnEnemyManually(float? x = null, float? y = null)
     {
         float spawnX = x ?? Random.Range(-10f, 10f);

@@ -7,7 +7,11 @@ public class Enemy : MonoBehaviour
     [SerializeField] private HealthBar healthBar;
     [SerializeField] private float health;
     [SerializeField] private float maxHealth = 5f;
-    [SerializeField] private float damage = 2f;
+    [SerializeField] private float intiDamage = 2f;
+    [Tooltip("Extra max health every 5s (e.g. 0.3 = 30% more per step)")]
+    [SerializeField] private float healthScalePer5Seconds = 0.3f;
+    [Tooltip("Extra damage every 5s (e.g. 0.3 = 30% more per step)")]
+    [SerializeField] private float damageScalePer5Seconds = 0.3f;
 
     private bool isDamagingPlayer = false;
     AudioManager audioManager;
@@ -22,6 +26,12 @@ public class Enemy : MonoBehaviour
 
     private void Start()
     {
+        int steps = Mathf.FloorToInt(Time.timeSinceLevelLoad / 5f);
+        float healthMult = 1f + healthScalePer5Seconds * steps;
+        float damageMult = 1f + damageScalePer5Seconds * steps;
+
+        maxHealth *= healthMult;
+        intiDamage *= damageMult;
         health = maxHealth;
         if (healthBar != null)
             healthBar.UpdateHealthBar(health, maxHealth);
@@ -61,7 +71,7 @@ public class Enemy : MonoBehaviour
         PlayerStats playerStats = player.GetComponent<PlayerStats>();
         while (isDamagingPlayer && playerStats != null)
         {
-            playerStats.TakeDamage(damage);
+            playerStats.TakeDamage(intiDamage);
             yield return new WaitForSeconds(1f);
         }
     }
